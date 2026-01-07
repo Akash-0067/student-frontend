@@ -26,7 +26,7 @@ const Students = () => {
 
   useEffect(() => {
     async function fetchStudents() {
-      const res = await axios.get("http://localhost:3000/api/students/fetch");
+      const res = await axios.get("https://student-backend-swart.vercel.app/api/students/fetch");
       setStudents(res.data.students);
     }
     fetchStudents();
@@ -37,7 +37,7 @@ const Students = () => {
   // ===============================
 
   async function handleDelete(id) {
-    await axios.delete("http://localhost:3000/api/students/delete", {
+    await axios.delete("https://student-backend-swart.vercel.app/api/students/delete", {
       data: { id }
     });
 
@@ -82,7 +82,7 @@ const Students = () => {
 
   async function handleSave() {
     const res = await axios.put(
-      "http://localhost:3000/api/students/update",
+      "https://student-backend-swart.vercel.app/api/students/update",
       {
         id: selectedStudent._id,
         ...formData
